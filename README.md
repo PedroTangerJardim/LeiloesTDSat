@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LeiloesTDSat
 
 # Descrição
@@ -5,3 +6,5 @@ Sistema desenvolvido para gerenciamento de uma casa de leilões, permitindo cada
 
 # Tecnologias utilizadas
 - Java
+=======
+Descrição
