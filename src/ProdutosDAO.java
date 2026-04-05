@@ -35,7 +35,17 @@ public class ProdutosDAO {
         return listagem;
     }
     
-    
+    public void venderProduto(int id){
+    try {
+        java.sql.Connection conn = Conexao.getConnection();
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+        java.sql.PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, id);
+        ps.execute();
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null, "Erro ao vender produto");
+    }
+}
     
         
 }
