@@ -46,6 +46,28 @@ public class ProdutosDAO {
         javax.swing.JOptionPane.showMessageDialog(null, "Erro ao vender produto");
     }
 }
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+    ArrayList<ProdutosDTO> lista = new ArrayList<>();
+
+    try {
+        java.sql.Connection conn = Conexao.getConnection();
+        String sql = "SELECT * FROM produtos WHERE status = 'Vendido'";
+        java.sql.PreparedStatement ps = conn.prepareStatement(sql);
+        java.sql.ResultSet rs = ps.executeQuery();
+
+        while(rs.next()){
+            ProdutosDTO p = new ProdutosDTO();
+            p.setId(rs.getInt("id"));
+            p.setNome(rs.getString("nome"));
+            p.setValor(rs.getInt("valor"));
+            p.setStatus(rs.getString("status"));
+            lista.add(p);
+        }
+
+    } catch (Exception e) {}
+
+    return lista;
+}
     
         
 }
